@@ -41,7 +41,8 @@
     "name": "Timmy's Hall and Neza's Too",
     "email": "Timmyspizza@yahoo.com",
     "phone": "(260) 760-0425",
-    "instagram": "@TimmysHall"
+    "instagram": "@TimmysHall",
+    "facebook": "https://www.facebook.com/1578505565525301/"
   }
 ]
 </script>
@@ -543,10 +544,12 @@ Good people. Good memories. Even better company.</p></div>
   const contactFields = [
     { key: 'email', label: 'Email', type: 'email' },
     { key: 'phone', label: 'Phone', type: 'tel' },
-    { key: 'instagram', label: 'Instagram', type: 'text' }
+    { key: 'instagram', label: 'Instagram', type: 'text' },
+    { key: 'facebook', label: 'Facebook', type: 'url' }
   ];
 
   function contactLink(key, value) {
+    if (key === 'facebook' && /^https:\/\/(www\.)?facebook\.com\//i.test(value)) return value;
     if (key === 'email' && /^[^\s@?]+@[^\s@?]+\.[^\s@?]+$/.test(value)) {
       return 'mailto:' + value;
     }
@@ -580,6 +583,7 @@ Good people. Good memories. Even better company.</p></div>
         const href = value ? contactLink(field.key, value) : '';
         const detail = document.createElement(href ? 'a' : 'span');
         detail.textContent = value || 'Not added yet';
+        if (field.key === 'facebook' && href) detail.textContent = contact.name || 'View Facebook page';
         if (!value) detail.className = 'unfilled';
         if (href) detail.href = href;
         if (href.startsWith('https:')) {
