@@ -8,7 +8,7 @@ const hall = {
   email: 'Timmyspizza@yahoo.com',
   address: '1346 S Randolph Street, Garrett, IN 46738',
   instagram: 'TimmysHall',
-  facebook: 'https://www.facebook.com/groups/705976487729732/user/61555802021550/',
+  facebook: 'https://www.facebook.com/Tim.Neza.Johnson',
   photos: [
     ['graduation.jpg', 'Graduation Party'],
     ['birthday.jpg', '17th Birthday'],
